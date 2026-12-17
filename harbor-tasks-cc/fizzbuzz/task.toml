@@ -1,0 +1,23 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "test-anthropic-agent/fizzbuzz"
+version = "1.0.0"
+description = "Write a FizzBuzz script; graded by a test plus a RewardKit LLM judge."
+keywords = ["claude-code"]
+
+[verifier]
+timeout_sec = 300.0
+environment_mode = "shared"
+
+[verifier.env]
+ANTHROPIC_API_KEY = "${ANTHROPIC_API_KEY}"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"

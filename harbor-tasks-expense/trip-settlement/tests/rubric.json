@@ -1,0 +1,7 @@
+{
+  "kind": "settlement",
+  "expected": {
+    "Alex -> Jo": "8.34",
+    "Sam -> Jo": "123.33"
+  }
+}

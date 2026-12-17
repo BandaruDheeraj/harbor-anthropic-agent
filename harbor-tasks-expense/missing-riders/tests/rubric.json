@@ -1,0 +1,7 @@
+{
+  "kind": "clarification",
+  "required_terms": [
+    "\\b(who|which|names?)\\b",
+    "\\b(ride|riders?|rode|rideshare|passengers?|shuttle)\\b"
+  ]
+}

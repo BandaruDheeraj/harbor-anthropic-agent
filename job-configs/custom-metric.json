@@ -1,0 +1,8 @@
+{
+  "job_name": "custom-metric-uv-script",
+  "n_attempts": 3,
+  "n_concurrent_trials": 4,
+  "agents": [{"import_path": "harbor_agent:AnthropicToolAgent", "model_name": "anthropic/claude-sonnet-4-6"}],
+  "datasets": [{"path": "harbor-tasks-metric"}],
+  "metrics": [{"type": "uv-script", "kwargs": {"script_path": "harbor-tasks-metric/metric.py"}}]
+}

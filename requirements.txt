@@ -1,0 +1,6 @@
+anthropic
+arize-phoenix-otel
+openinference-instrumentation-anthropic
+harbor>=0.25,<0.26
+arize-phoenix-client[harbor]
+arize-harbor

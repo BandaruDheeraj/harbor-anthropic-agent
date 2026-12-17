@@ -1,0 +1,23 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "test-anthropic-agent/travel-hotel-nights"
+version = "1.0.0"
+description = "Travel-expense question. Trap: counting 4 nights instead of 3"
+keywords = ["travel", "arithmetic", "tool-use"]
+
+[metadata.arize-phoenix]
+reference_output_path = "tests/expected.json"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"

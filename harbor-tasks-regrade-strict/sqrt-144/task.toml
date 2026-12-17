@@ -1,0 +1,23 @@
+schema_version = "1.4"
+artifacts = ["/app/answer.txt"]
+
+[task]
+name = "test-anthropic-agent/sqrt-144"
+version = "1.0.0"
+description = "Use the calculator tool to compute a square root."
+keywords = ["tool-use", "anthropic"]
+
+[metadata.arize-phoenix]
+reference_output_path = "tests/expected.json"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"

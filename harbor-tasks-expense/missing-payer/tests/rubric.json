@@ -1,0 +1,7 @@
+{
+  "kind": "clarification",
+  "required_terms": [
+    "\\b(who|which|name)\\b",
+    "\\b(paid|pay|payer|covered|charged)\\b"
+  ]
+}

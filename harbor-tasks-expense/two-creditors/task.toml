@@ -1,0 +1,23 @@
+schema_version = "1.4"
+artifacts = ["/app/answer.txt", "/logs/agent/trajectory.json"]
+
+[task]
+name = "your-org/expense-two-creditors"
+version = "1.1.0"
+description = "Settlement with one debtor and two creditors"
+keywords = ["travel", "expense-settlement"]
+
+[metadata.arize-ax]
+reference_output_path = "tests/reference.json"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 300.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"

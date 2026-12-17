@@ -1,0 +1,6 @@
+{
+  "kind": "clarification",
+  "required_terms": [
+    "\\b(exchange rate|conversion rate|fx rate|rate)\\b"
+  ]
+}

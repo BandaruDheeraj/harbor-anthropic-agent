@@ -1,0 +1,5 @@
+{
+  "job_name": "two-datasets",
+  "agents": [{"name": "oracle"}],
+  "datasets": [{"path": "harbor-tasks"}, {"path": "harbor-tasks-multistep"}]
+}

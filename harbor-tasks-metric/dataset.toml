@@ -1,0 +1,28 @@
+# Dataset manifest for test-anthropic-agent/harbor-tasks-metric
+# Add tasks using: harbor dataset add <org>/<name>
+# Publish using: harbor publish
+
+[dataset]
+name = "test-anthropic-agent/harbor-tasks-metric"
+version = "1.0.0"
+description = ""
+authors = []
+keywords = []
+
+[[tasks]]
+name = "test-anthropic-agent/coin-flip"
+digest = "sha256:38ecf717c75ccd29374bd552454aab2e5cca486cadf7bbfa703c88c5707236bc"
+
+[[tasks]]
+name = "test-anthropic-agent/sqrt-144-strict"
+digest = "sha256:3b0acf4e70eafcc9aa30fb6bf5547e817c50c7f1f476f90af31590f383611acf"
+
+[[tasks]]
+name = "test-anthropic-agent/weather-berlin"
+digest = "sha256:548a7ec490d2ebdb30597529a321d359e7b847fe9351e2c6b883b921e36d476f"
+
+
+[[files]]
+path = "metric.py"
+digest = "sha256:be8a28d42a06635ce838961595fa63c2e388f9ea2466321d50b58b5fc3889274"
+

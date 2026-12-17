@@ -1,0 +1,9 @@
+{
+  "n_attempts": 5,
+  "n_concurrent_trials": 4,
+  "agents": [
+    {"import_path": "harbor_agent:TravelExpenseAgent", "model_name": "anthropic/claude-sonnet-4-6"},
+    {"import_path": "harbor_agent:TravelExpenseAgent", "model_name": "anthropic/claude-haiku-4-5"}
+  ],
+  "datasets": [{"path": "harbor-tasks-expense"}]
+}

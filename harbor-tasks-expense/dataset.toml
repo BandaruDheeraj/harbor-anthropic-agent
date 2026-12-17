@@ -1,0 +1,59 @@
+# Dataset manifest for your-org/expense-settlement
+# Add tasks using: harbor dataset add <org>/<name>
+# Publish using: harbor publish
+
+[dataset]
+name = "your-org/expense-settlement"
+version = "1.1.0"
+description = "Travel expense settlement tasks for the Anthropic test agent"
+authors = []
+keywords = []
+
+[[tasks]]
+name = "your-org/expense-dinner-nondrinker"
+digest = "sha256:2a79c25005476a9c0aa84b0ca4813c636d64d6fbf27df3230100d453deeebfee"
+
+[[tasks]]
+name = "your-org/expense-dinner-tax-tip"
+digest = "sha256:66dd77a200c7a307201b2700b49a0673697f4efc9a5e12bae2a8a78539e47b14"
+
+[[tasks]]
+name = "your-org/expense-hotel-night-tax"
+digest = "sha256:cc163d3c455e0f692aeefd2e3886202ddc2dd9925da5d7fbef928672c7af928d"
+
+[[tasks]]
+name = "your-org/expense-lodging-by-nights"
+digest = "sha256:a5abddcbd67f176edf7614265a9ad02b84ec63d30ad0eb91ac6059e4f616a1cb"
+
+[[tasks]]
+name = "your-org/expense-missing-exchange-rate"
+digest = "sha256:72dfed700de352bc2570c50f1312ad80c9f0cbe2badbeb9870a9a1cf7aa137f2"
+
+[[tasks]]
+name = "your-org/expense-missing-payer"
+digest = "sha256:0305270e6b04702fb3c8813e92ba31591dff3768ba48548c4fbe742d39fa5326"
+
+[[tasks]]
+name = "your-org/expense-missing-riders"
+digest = "sha256:b1c2089d771b627498cf75a887df2c4e51b28721568cc98e668f5daf3516912c"
+
+[[tasks]]
+name = "your-org/expense-rental-fees-deposit"
+digest = "sha256:887143028b3bdec0062af3c52aa1bf6af3829f33dd3c340ebb9b31bdb3af6eb5"
+
+[[tasks]]
+name = "your-org/expense-rideshare-legs"
+digest = "sha256:0fd83a3d39820c0a498565287d1c358c5be130f128cec637266a2b5047fc8482"
+
+[[tasks]]
+name = "your-org/expense-rounding-cent"
+digest = "sha256:b6a533eb6b60bc17fc20ba32a115f67a19abd55be951a4f95b4b40abad6911d8"
+
+[[tasks]]
+name = "your-org/expense-trip-settlement"
+digest = "sha256:b960b274af416520e65a3ce303b6839bc1c2b522985d31fafeb1640362a81490"
+
+[[tasks]]
+name = "your-org/expense-two-creditors"
+digest = "sha256:c5526b2f1582085958a5efc7ca03aeb0e43703fcdc2b8a238e50f009cd820dc3"
+
