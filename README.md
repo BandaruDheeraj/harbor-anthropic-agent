@@ -70,6 +70,25 @@ Extra arguments go straight to `harbor run`. Use a fresh job for each publish.
 
 Grader stability works because these tasks grade in a separate container from saved artifacts (`/app/answer.txt` and the trajectory). See [`harbor-tasks-expense/README.md`](harbor-tasks-expense/README.md) to reuse that setup in your own tasks. The other datasets here grade in the agent's container, so publish them with `GRADER_REPEATS=0`.
 
+### Comparing five agent setups
+
+`run_agents.sh` runs five setups on the same twelve tasks, three attempts each (180 trials, 36 of them the free oracle), and publishes them into the same `expense-settlement` dataset:
+
+| Experiment name in AX | Agent |
+| --- | --- |
+| Tool agent · Sonnet 4.6 · *tag* | `AnthropicToolAgent`, no system prompt |
+| Travel agent · Sonnet 4.6 · *tag* | `TravelExpenseAgent` |
+| Travel agent, strict prompt · Sonnet 4.6 · *tag* | `TravelExpenseAgent` with a `system_prompt` agent kwarg |
+| Tool agent + reviewer · Haiku 4.5 · *tag* | `ReviewedToolAgent` |
+| Oracle (reference answers) · *tag* | Harbor's `oracle` agent, which runs each task's `solution/solve.sh` |
+
+```bash
+UPLOAD=1 ./run_agents.sh                    # tag = current date and time
+UPLOAD=1 RUN_TAG=baseline ./run_agents.sh   # your own tag
+```
+
+It takes the same `UPLOAD`, `GRADER_REPEATS` and `AX_DATASET` settings as `run_ax.sh`. The tag is there because AX won't reuse an experiment name within a dataset, so every run needs a new one. The names are passed through the plugin's `variant_names` argument, one per entry in `job-configs/expense-agents.json`'s `agents` list, in the same order.
+
 To publish any other run, add the plugin to its command, for example:
 
 ```bash
@@ -108,7 +127,7 @@ Job outputs land in `jobs/` (gitignored).
 
 | Import path | What it does |
 | --- | --- |
-| `harbor_agent:AnthropicToolAgent` | Runs the tool loop from `agent.py` on the host, writes the answer to `/app/answer.txt` in the sandbox, and saves an ATIF trajectory. |
+| `harbor_agent:AnthropicToolAgent` | Runs the tool loop from `agent.py` on the host, writes the answer to `/app/answer.txt` in the sandbox, and saves an ATIF trajectory. The `system_prompt` agent kwarg (`--ak system_prompt=...` or `kwargs` in a job config) overrides any agent's system prompt. |
 | `harbor_agent:TravelExpenseAgent` | Same agent with a travel-expense system prompt. Use with `harbor-tasks-expense` or `harbor-tasks-travel`. |
 | `harbor_agent:ReviewedToolAgent` | Adds a "reviewer" subagent pass, recorded as an embedded ATIF subagent trajectory. |
 

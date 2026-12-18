@@ -1,0 +1,13 @@
+{
+  "n_attempts": 3,
+  "n_concurrent_trials": 6,
+  "agents": [
+    {"import_path": "harbor_agent:AnthropicToolAgent", "model_name": "anthropic/claude-sonnet-4-6"},
+    {"import_path": "harbor_agent:TravelExpenseAgent", "model_name": "anthropic/claude-sonnet-4-6"},
+    {"import_path": "harbor_agent:TravelExpenseAgent", "model_name": "anthropic/claude-sonnet-4-6",
+     "kwargs": {"system_prompt": "You settle shared trip costs. Always use the calculate tool. If a needed fact is missing, ask exactly one question instead of guessing. Otherwise reply with exactly one plain line like 'Alex: 12.50, Jo: 7.25', no markdown."}},
+    {"import_path": "harbor_agent:ReviewedToolAgent", "model_name": "anthropic/claude-haiku-4-5"},
+    {"name": "oracle"}
+  ],
+  "datasets": [{"path": "harbor-tasks-expense"}]
+}

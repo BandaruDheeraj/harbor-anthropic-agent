@@ -100,6 +100,12 @@ class AnthropicToolAgent(BaseAgent):
     capabilities = AgentCapabilities(atif=True)
     SYSTEM: str | None = None  # optional system prompt; set by subclasses
 
+    def __init__(self, *args, system_prompt: str | None = None, **kwargs):
+        """system_prompt (agent kwarg) overrides the class's system prompt."""
+        super().__init__(*args, **kwargs)
+        if system_prompt:
+            self.SYSTEM = system_prompt
+
     @staticmethod
     def name() -> str:
         return "anthropic-tool-agent"
